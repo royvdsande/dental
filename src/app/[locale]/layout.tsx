@@ -1,5 +1,6 @@
 import '@fontsource-variable/inter'
 import '../globals.css'
+import '../dashboard.css'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { ThemeProvider } from 'next-themes'

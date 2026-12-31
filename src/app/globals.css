@@ -857,23 +857,6 @@ footer .brand {
   align-self: flex-end;
   margin-top: -7px;
 }
-.password {
-  display: block;
-  position: relative;
-}
-.password button {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 44px;
-  display: grid;
-  place-items: center;
-  color: var(--sub);
-}
-.password input {
-  padding-right: 44px;
-}
 .hint {
   display: block;
   margin-top: 7px;
@@ -936,315 +919,20 @@ p.error {
   background: var(--ink);
   border-color: var(--ink);
 }
-.workspace {
-  display: grid;
-  grid-template-columns: 244px minmax(0, 1fr);
-  font-size: 14px;
-}
-.workspace aside {
-  display: flex;
-  flex-direction: column;
-  padding: 28px 18px;
-  position: sticky;
-  top: 0;
-  height: 100dvh;
-  background: var(--sheet);
-  border-right: 1px solid var(--line);
-}
-.workspace aside .brand {
-  margin: 0 12px 42px;
-}
-.workspace aside button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--sub);
-  padding: 12px 14px;
-  font-weight: 520;
-  text-align: left;
+
+.fields > .button {
   width: 100%;
-  border-radius: 12px;
-}
-.sideNav {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.workspace .sideNav [aria-current],
-.workspace aside button:hover {
-  background: var(--wash);
-  color: var(--ink);
-}
-.exit {
-  margin-top: auto;
-}
-.workspaceHeader,
-.pageTitle,
-.session,
-.panelTitle,
-.subjectRow,
-.panel h3,
-.dashNote {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.workspaceHeader {
-  height: 76px;
-  padding: 0 5%;
-  font-weight: 490;
-  border-bottom: 1px solid var(--line);
-}
-.workspaceHeader > span {
-  margin-right: auto;
-  color: var(--sub);
-}
-.avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--sheet);
-  background: var(--ink);
-  font-size: 16px;
-  font-weight: 600;
-}
-.workspaceBody {
-  width: min(1040px, 90%);
-  margin: 50px auto;
-}
-.dashGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-.dashGrid > div {
-  min-width: 0;
-}
-.pageTitle,
-.panelTitle {
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-.pageTitle {
-  margin-bottom: 32px;
-}
-.panel {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  margin-bottom: 20px;
-  overflow-wrap: anywhere;
-}
-.panel h3 {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 575;
-  letter-spacing: -0.032em;
-}
-.panelTitle span,
-.session small,
-.dashNote {
-  color: var(--sub);
-  font-size: 13px;
-}
-.session small {
-  display: block;
-  font-size: 12px;
-  margin-top: 3px;
-}
-.minutes {
-  font-size: 42px;
-  font-weight: 550;
-  letter-spacing: -0.055em;
-  line-height: 1.05;
-}
-.minutes span {
-  font-size: 24px;
-  color: var(--soft);
-  letter-spacing: -0.035em;
-  font-weight: 440;
-}
-progress {
-  height: 9px;
-  overflow: hidden;
-  border-radius: 12px;
-  appearance: none;
-  width: 100%;
-  background: var(--wash);
-}
-progress::-webkit-progress-bar {
-  background: var(--wash);
-}
-progress::-webkit-progress-value {
-  background: #15bb89;
-  border-radius: 12px;
-}
-.weekBars {
-  display: flex;
-  align-items: end;
-  justify-content: space-around;
-  height: 149px;
-  gap: 4px;
-}
-.weekBars > div {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  color: var(--sub);
-  font-size: 12px;
-}
-.weekBars i {
-  display: block;
-  width: clamp(16px, 2.1vw, 30px);
-  border-radius: 6px;
-  background: #299aff;
-}
-.session,
-.subjectRow {
-  border-top: 1px solid var(--line);
-  padding-top: 15px;
-  font-weight: 490;
-  text-align: left;
-}
-.session > div,
-.subjectRow svg:last-child {
-  margin-left: auto;
-}
-.session > div {
-  margin-left: 0;
-  margin-right: auto;
-}
-.session b {
-  font-weight: 530;
-  white-space: nowrap;
-}
-.session button {
-  padding: 7px;
-  color: var(--sub);
-}
-.subjectRow:hover,
-.session button:hover {
-  color: var(--blue);
-}
-.dashNote {
-  justify-content: center;
-  margin-top: 15px;
-}
-.planSettings {
-  max-width: 620px;
-}
-@media (max-width: 1060px) {
-  .workspace {
-    grid-template-columns: 202px minmax(0, 1fr);
-  }
-  .workspace aside {
-    padding: 24px 12px;
-  }
-  .workspaceBody {
-    width: 94%;
-  }
-  .panel {
-    padding: 20px;
-  }
-}
-@media (max-width: 890px) {
-  .workspace {
-    display: block;
-  }
-  .workspace aside {
-    position: static;
-    height: auto;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    padding: 18px 4% 10px;
-  }
-  .workspace aside .brand {
-    margin: 0;
-    align-self: center;
-  }
-  .workspace aside button {
-    padding: 9px;
-    font-size: 13px;
-    gap: 6px;
-  }
-  .sideNav {
-    grid-column: span 2;
-    grid-row: 2;
-    flex-direction: row;
-    margin-top: 14px;
-    overflow: auto;
-  }
-  .workspaceHeader {
-    height: 60px;
-    padding: 0 4%;
-  }
-  .workspaceBody {
-    margin: 30px auto;
-    width: 92%;
-  }
-  .workspaceHeader > span {
-    font-size: 12px;
-  }
-  .formCard {
-    padding: 27px;
-  }
-  .sideNav button {
-    white-space: nowrap;
-    justify-content: center;
-  }
 }
 @media (max-width: 720px) {
-  .dashGrid {
-    display: block;
+  .formCard {
+    padding: 24px;
   }
-  .pageTitle h1,
   .formCard h1 {
     font-size: 29px;
-  }
-  .pageTitle {
-    margin-bottom: 22px;
-  }
-  .pageTitle .btn {
-    font-size: 13px;
-  }
-  .workspaceHeader {
-    gap: 5px;
-  }
-  .sideNav button svg {
-    display: none;
-  }
-  .workspace .sideNav button {
-    padding: 9px 7px;
-    font-size: 12px;
-  }
-  .centerPage {
-    align-items: start;
-  }
-  .workspaceHeader .avatar {
-    width: 33px;
-    height: 33px;
   }
   .fields input,
   .fields select {
     font-size: 16px;
-  }
-}
-.fields > .button {
-  width: 100%;
-}
-@media (max-width: 500px) {
-  .workspace .sideNav {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .workspace .sideNav button {
-    white-space: normal;
-    line-height: 1.2;
-    text-align: center;
-    padding: 9px 3px;
-    font-size: 11px;
   }
 }
 .headerSpace {
@@ -1527,5 +1215,62 @@ html[lang='nl'] .intro h1 {
   }
   .sectionLabel {
     font-size: 14px;
+  }
+}
+
+.authForm {
+  width: min(336px, 100%);
+  min-width: 0;
+}
+.authForm h1 {
+  font-size: 30px;
+  font-weight: 625;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+.authForm p:not(.error) {
+  margin: 8px 0 24px;
+  font-size: 14px;
+}
+.authForm .googleAction {
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: var(--shadow-surface, 0 1px 3px #0002);
+  font-weight: 500;
+  gap: 8px;
+  height: 36px;
+}
+.authForm .googleAction:hover {
+  filter: brightness(0.98);
+}
+.authForm .formBottom {
+  border: none;
+  padding-top: 0;
+  margin-top: 22px;
+}
+.authFields {
+  display: grid;
+  gap: 16px;
+}
+.authFields .hint {
+  margin: 0;
+  font-size: 12px;
+}
+.authFields .input-group {
+  background: var(--sheet);
+}
+.authFields .input-group svg {
+  color: var(--sub);
+}
+.authFields .forgot {
+  justify-self: end;
+  font-size: 13px;
+}
+.authFields .button {
+  width: 100%;
+}
+@media (max-width: 720px) {
+  .authFields input {
+    font-size: 16px;
   }
 }

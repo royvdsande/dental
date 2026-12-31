@@ -1,14 +1,14 @@
 # DentalBoost
 
-English and Dutch study planner for dental students. The Next.js App Router application uses TypeScript, HeroUI, Tailwind, Motion, next-intl, Supabase Auth, Postgres and private Supabase Storage. Clinical lessons, simulators and scoring are outside this release.
+English and Dutch study space for dental students. The Next.js App Router application uses TypeScript, HeroUI, Tailwind, Motion, next-intl, Supabase Auth, Postgres and private Supabase Storage. Clinical lessons, simulators and scoring are outside this release.
 
 ## Local development
 
 Use Node.js 24 and npm. Copy `.env.example` to `.env.local`, set the Supabase project URL and publishable key, then run `npm ci` and `npm run dev`. The English landing page is at http://localhost:3000/en. Use /nl for Dutch. Without a project, the public pages and guest preview work independently.
 
-- /en/preview saves guest data in this browser only. Clear it from Settings. It never writes study sessions to a user account.
+- /en/preview saves guest data in this browser only. Clear it from Settings. It never writes study sessions to a user account. Under Progress, new guests can toggle illustrative data. Saving a profile or logging a session switches to their own records.
 - /en/register and /en/login use Supabase. Users with no profile are sent to /en/onboarding.
-- /en/dashboard requires a verified session and a profile. Its weekly totals use the local calendar and the latest 1,000 sessions. No demo figures are inserted into the database.
+- /en/dashboard requires a verified session and a profile. The Learn tab starts a self-study timer for a selected subject. Timers run in the current tab and saving a session requires confirmation. Progress totals for 7, 14 or 30 days use the local calendar and the latest 1,000 sessions. No demo figures are inserted into the database.
 - /en/forgot and /en/reset handle account recovery. Open email links in the browser that requested them.
 
 ## Infrastructure

@@ -5,22 +5,12 @@ import { Button, Modal, Input, Card } from '@heroui/react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
-import {
-  ArrowUpRight,
-  BookOpen,
-  CalendarDays,
-  ChartNoAxesColumn,
-  ChevronRight,
-  LayoutDashboard,
-  LogOut,
-  Plus,
-  Settings,
-  Target,
-  Trash2,
-  X,
-} from 'lucide-react'
+import { ArrowUpRight, LogOut, Plus, X } from 'lucide-react'
+import { Learning, FocusTimer } from './learning'
+import { motion } from 'motion/react'
 import { z } from 'zod'
 import { Brand, Tools } from './nav'
+import { Insights } from './insights'
 import { ProfileForm } from './profile'
 import {
   subjects,
@@ -52,10 +42,13 @@ export function Dashboard({
     guest = !data
   const router = useRouter()
   const [state, set] = useState<Data | undefined>(data),
-    [tab, show] = useState('dashboard'),
+    [tab, show] = useState('learning'),
     [modal, open] = useState(''),
     [error, say] = useState(''),
     [busy, start] = useTransition()
+  const [view, selectView] = useState('overview'),
+    [sample, setSample] = useState(false),
+    [loggedMinutes, setLoggedMinutes] = useState<number>()
   const [now, tick] = useState<Date>()
   useEffect(() => {
     const refresh = () => tick(new Date())
@@ -66,6 +59,7 @@ export function Dashboard({
         let d: Data = { profile: initial(lang, t('guest')), sessions: [] }
         try {
           const saved = previewSchema.safeParse(JSON.parse(localStorage.getItem(storage) || 'null'))
+          setSample(!saved.success)
           if (saved.success) d = saved.data
         } catch {}
         set({ ...d, profile: { ...d.profile, locale: lang === 'nl' ? 'nl' : 'en' } })
@@ -83,21 +77,17 @@ export function Dashboard({
       </main>
     )
   const { profile: p, sessions } = state
-  const days = Array.from({ length: 7 }, (_, i) => {
-    const date = new Date(now)
-    date.setDate(now.getDate() + i - 6)
-    return {
-      date,
-      minutes: sessions.reduce(
-        (sum, s) =>
-          sum + (new Date(s.created_at).toDateString() === date.toDateString() ? s.minutes : 0),
-        0,
-      ),
-    }
-  })
-  const today = days[6].minutes,
-    max = Math.max(...days.map((d) => d.minutes), p.minutes)
+  function navigate(key: string) {
+    show(key)
+    say('')
+  }
+  const today = sessions
+    .filter((row) => new Date(row.created_at).toDateString() === now.toDateString())
+    .reduce((sum, row) => sum + row.minutes, 0)
+  const duration = p.minutes > today ? p.minutes - today : p.minutes
+  const timed = modal.startsWith('focus:')
   function update(next: Data) {
+    tick(new Date())
     if (guest) {
       try {
         localStorage.setItem(storage, JSON.stringify(next))
@@ -106,10 +96,12 @@ export function Dashboard({
         return
       }
     }
+    setSample(false)
     set(next)
   }
   function dialog(name: string) {
     say('')
+    setLoggedMinutes(undefined)
     open(name)
   }
   function save(profile: Profile) {
@@ -120,83 +112,156 @@ export function Dashboard({
         router.push('/' + profile.locale + (guest ? '/preview' : '/dashboard'))
       })
   }
-  const chart = (
-    <Card className="panel">
-      <div className="panelTitle">
-        <h3>{t('weekly')}</h3>
-        <span>{t('week')}</span>
-      </div>
-      <div className="weekBars">
-        {days.map(({ date, minutes }) => (
-          <div key={date.toDateString()}>
-            <small>{minutes}</small>
-            <i style={{ height: Math.max(3, (minutes / max) * 92) }} />
-            <span>{date.toLocaleDateString(lang, { weekday: 'short' })}</span>
-          </div>
-        ))}
-      </div>
-    </Card>
-  )
-  const history = (
-    <Card className="panel">
-      <h3>{t('history')}</h3>
-      {!sessions.length && <p>{t('empty')}</p>}
-      {sessions.slice(0, tab === 'dashboard' ? 4 : 30).map((s) => (
-        <div className="session" key={s.id}>
-          <div>
-            {t(s.subject)}
-            <small>
-              {new Date(s.created_at).toLocaleString(lang, {
-                dateStyle: 'medium',
-                timeStyle: 'short',
-              })}
-            </small>
-          </div>
-          <b>{t('minute', { n: s.minutes })}</b>
-          <button aria-label={t('remove')} onClick={() => dialog(s.id)}>
-            <Trash2 size={16} />
-          </button>
-        </div>
-      ))}
-    </Card>
-  )
-  const logButton = (
-    <Button className="action primary" onPress={() => dialog('log')}>
-      <Plus size={18} />
-      {t('log')}
-    </Button>
-  )
   const avatarIcon = avatar ? (
     <Image className="avatar" width="38" height="38" unoptimized src={avatar} alt="" />
   ) : (
-    <span className="avatar">{p.name[0].toUpperCase()}</span>
+    <span className="avatar">
+      {p.name
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((n) => n[0])
+        .join('')
+        .toUpperCase()}
+    </span>
   )
   return (
-    <div className="workspace">
-      <aside>
+    <div className="glassPage">
+      <header className="studyHeader">
         <Brand />
-        <div className="sideNav">
-          {[
-            ['dashboard', LayoutDashboard],
-            ['study', BookOpen],
-            ['weekly', ChartNoAxesColumn],
-            ['settings', Settings],
-          ].map(([k, Icon]) => (
+        <nav className="segments" aria-label={t('learning')}>
+          {(['learning', 'plan', 'progressTab'] as const).map((k) => (
             <button
-              key={String(k)}
+              key={k}
               aria-current={tab === k ? 'page' : undefined}
-              onClick={() => {
-                show(String(k))
-                say('')
-              }}
+              onClick={() => navigate(k)}
             >
-              <Icon size={18} />
-              {t(String(k))}
+              {tab === k && (
+                <motion.i
+                  layoutId="learnTab"
+                  transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                />
+              )}
+              <span>{t(k)}</span>
             </button>
           ))}
+        </nav>
+        <div className="right">
+          <Tools />
+          <button
+            className="accountTrigger"
+            aria-label={t('settings')}
+            title={t('settings')}
+            onClick={() => navigate('settings')}
+          >
+            {avatarIcon}
+          </button>
         </div>
+      </header>
+      <main className="workspace">
+        {tab !== 'learning' && (
+          <div className="learnHeading">
+            <h1>{t(tab)}</h1>
+            {tab === 'progressTab' && (
+              <Button size="sm" onPress={() => dialog('log')}>
+                <Plus size={15} />
+                {t('log')}
+              </Button>
+            )}
+          </div>
+        )}
+        {error && !modal && (
+          <p className="error" role="alert">
+            {t(error)}
+          </p>
+        )}
+        {tab === 'settings' ? (
+          <div className="dashGrid">
+            <Card className="panel">
+              <h3>{t('profile')}</h3>
+              {email && <p>{email}</p>}
+              <ProfileForm value={p} onSave={save} guest={guest} section="account" />
+            </Card>
+            <div>
+              {!guest && (
+                <Card className="panel">
+                  <h3>{t('photo')}</h3>
+                  {avatarIcon}
+                  <form
+                    className="fields"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      const f = new FormData(e.currentTarget)
+                      start(async () => {
+                        if (await upload(f)) location.reload()
+                        else say('photoError')
+                      })
+                    }}
+                  >
+                    <input
+                      aria-label={t('photo')}
+                      type="file"
+                      name="photo"
+                      required
+                      accept="image/png,image/webp,image/jpeg"
+                    />
+                    <Button type="submit" className="action secondary" isDisabled={busy}>
+                      {t('save')}
+                    </Button>
+                  </form>
+                  <Link className="textLink" href={'/' + lang + '/forgot'}>
+                    {t('reset')}
+                  </Link>
+                </Card>
+              )}
+              <Card className="panel">
+                <h3>{t(guest ? 'clear' : 'delete')}</h3>
+                <p>{t(guest ? 'clearText' : 'deleteText')}</p>
+                <Button variant="danger-soft" onPress={() => dialog('delete')}>
+                  {t(guest ? 'clear' : 'delete')}
+                </Button>
+              </Card>
+            </div>
+          </div>
+        ) : tab === 'plan' ? (
+          <Card className="panel planSettings">
+            <ProfileForm value={p} guest={guest} onSave={save} section="plan" />
+          </Card>
+        ) : tab === 'learning' ? (
+          <Learning
+            now={now}
+            profile={p}
+            today={today}
+            edit={() => navigate('plan')}
+            log={dialog}
+            focus={(k) => dialog('focus:' + k)}
+          />
+        ) : (
+          <Insights
+            now={now}
+            profile={p}
+            sessions={sessions}
+            guest={guest}
+            sample={sample}
+            onSample={() => setSample(!sample)}
+            edit={() => navigate('plan')}
+            log={dialog}
+            remove={dialog}
+            view={view}
+            selectView={selectView}
+          />
+        )}
+      </main>
+      <div className="workspaceFoot">
+        {guest && (
+          <>
+            <span>{t('guestMode')}</span>
+            <Link href={'/' + lang + '/register'}>
+              {t('register')}
+              <ArrowUpRight size={14} />
+            </Link>
+          </>
+        )}
         <button
-          className="exit"
           onClick={() => {
             if (guest) router.push('/' + lang)
             else
@@ -205,171 +270,13 @@ export function Dashboard({
               })
           }}
         >
-          <LogOut size={18} />
+          <LogOut size={14} />
           {t(guest ? 'exit' : 'logout')}
         </button>
-      </aside>
-      <main>
-        <div className="workspaceHeader">
-          <span>{guest ? t('guestMode') : t(tab)}</span>
-          <Tools />
-          <button aria-label={t('profile')} onClick={() => show('settings')}>
-            {avatarIcon}
-          </button>
-        </div>
-        <div className="workspaceBody">
-          <div className="pageTitle">
-            <h1>{tab === 'dashboard' ? t('greet', { name: p.name }) : t(tab)}</h1>
-            {guest && (
-              <Link className="btn primary" href={'/' + lang + '/register'}>
-                {t('register')}
-                <ArrowUpRight size={16} />
-              </Link>
-            )}
-          </div>
-          {error && !modal && (
-            <p className="error" role="alert">
-              {t(error)}
-            </p>
-          )}
-          {tab === 'settings' ? (
-            <div className="dashGrid">
-              <Card className="panel">
-                <h3>{t('profile')}</h3>
-                {email && <p>{email}</p>}
-                <ProfileForm value={p} onSave={save} guest={guest} />
-              </Card>
-              <div>
-                {!guest && (
-                  <Card className="panel">
-                    <h3>{t('photo')}</h3>
-                    {avatarIcon}
-                    <form
-                      className="fields"
-                      onSubmit={(e) => {
-                        e.preventDefault()
-                        const f = new FormData(e.currentTarget)
-                        start(async () => {
-                          if (await upload(f)) location.reload()
-                          else say('photoError')
-                        })
-                      }}
-                    >
-                      <input
-                        aria-label={t('photo')}
-                        type="file"
-                        name="photo"
-                        required
-                        accept="image/png,image/webp,image/jpeg"
-                      />
-                      <Button type="submit" className="action secondary" isDisabled={busy}>
-                        {t('save')}
-                      </Button>
-                    </form>
-                    <Link className="textLink" href={'/' + lang + '/forgot'}>
-                      {t('reset')}
-                    </Link>
-                  </Card>
-                )}
-                <Card className="panel">
-                  <h3>{t(guest ? 'clear' : 'delete')}</h3>
-                  <p>{t(guest ? 'clearText' : 'deleteText')}</p>
-                  <Button variant="danger-soft" onPress={() => dialog('delete')}>
-                    {t(guest ? 'clear' : 'delete')}
-                  </Button>
-                </Card>
-              </div>
-            </div>
-          ) : tab === 'study' ? (
-            <Card className="panel planSettings">
-              <ProfileForm value={p} guest={guest} onSave={save} />
-            </Card>
-          ) : (
-            <>
-              <div className="dashGrid">
-                <div>
-                  <Card className="panel target">
-                    <div className="panelTitle">
-                      <h3>
-                        <Target size={19} />
-                        {t('daily')}
-                      </h3>
-                      <span>{t('today')}</span>
-                    </div>
-                    <div className="minutes">
-                      {today} <span>/ {p.minutes} min</span>
-                    </div>
-                    <progress max={p.minutes} value={Math.min(today, p.minutes)} />
-                    <div className="panelTitle">
-                      <span>
-                        {today >= p.minutes ? t('goalDone') : t('left', { n: p.minutes - today })}
-                      </span>
-                      {logButton}
-                    </div>
-                  </Card>
-                  {tab === 'dashboard' ? (
-                    <Card className="panel">
-                      <div className="panelTitle">
-                        <h3>{t('study')}</h3>
-                        <button className="textLink" onClick={() => show('study')}>
-                          {t('edit')}
-                        </button>
-                      </div>
-                      <p>{t(p.goal)}</p>
-                      {p.interests.map((k) => (
-                        <button key={k} className="subjectRow" onClick={() => dialog(k)}>
-                          <BookOpen size={17} />
-                          {t(k)}
-                          <ChevronRight size={16} />
-                        </button>
-                      ))}
-                    </Card>
-                  ) : (
-                    history
-                  )}
-                </div>
-                <div>
-                  {chart}
-                  {tab === 'dashboard' ? (
-                    history
-                  ) : (
-                    <Card className="panel">
-                      <h3>{t('subjects')}</h3>
-                      <small>{t('week')}</small>
-                      {subjects.map((k) => (
-                        <div key={k} className="session">
-                          <div>{t(k)}</div>
-                          <b>
-                            {t('minute', {
-                              n: sessions
-                                .filter(
-                                  (s) =>
-                                    s.subject === k &&
-                                    days.some(
-                                      (d) =>
-                                        d.date.toDateString() ===
-                                        new Date(s.created_at).toDateString(),
-                                    ),
-                                )
-                                .reduce((n, s) => n + s.minutes, 0),
-                            })}
-                          </b>
-                        </div>
-                      ))}
-                    </Card>
-                  )}
-                </div>
-              </div>
-              <div className="dashNote">
-                <CalendarDays size={18} />
-                {t('note')}
-              </div>
-            </>
-          )}
-        </div>
-      </main>
+      </div>
       <Modal.Backdrop
         isOpen={!!modal}
+        isDismissable={!timed}
         onOpenChange={(v) => {
           if (!v) dialog('')
         }}
@@ -380,7 +287,23 @@ export function Dashboard({
               <X size={17} />
             </Modal.CloseTrigger>
             {modal &&
-              (modal === 'log' || subjects.some((k) => k === modal) ? (
+              (timed ? (
+                <>
+                  <Modal.Header>
+                    <Modal.Heading>{t(modal.slice(6))}</Modal.Heading>
+                  </Modal.Header>
+                  <Modal.Body>
+                    <FocusTimer
+                      minutes={duration}
+                      cancel={() => dialog('')}
+                      finish={(n) => {
+                        dialog(modal.slice(6))
+                        setLoggedMinutes(n)
+                      }}
+                    />
+                  </Modal.Body>
+                </>
+              ) : modal === 'log' || subjects.some((k) => k === modal) ? (
                 <>
                   <Modal.Header>
                     <Modal.Heading>{t('log')}</Modal.Heading>
@@ -432,7 +355,7 @@ export function Dashboard({
                           min={1}
                           max={480}
                           required
-                          defaultValue={String(p.minutes)}
+                          defaultValue={String(loggedMinutes ?? p.minutes)}
                           name="minutes"
                         />
                       </label>

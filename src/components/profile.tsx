@@ -11,10 +11,12 @@ export function ProfileForm({
   value,
   onSave,
   guest = false,
+  section,
 }: {
   value: Profile
   onSave?: (p: Profile) => void
   guest?: boolean
+  section?: 'account' | 'plan'
 }) {
   const t = useTranslations()
   const router = useRouter()
@@ -76,7 +78,7 @@ export function ProfileForm({
           <h1>{t(['', 'onboarding', 'interests', 'daily'][step])}</h1>
         </>
       )}
-      {(step === 1 || onSave) && (
+      {(section === 'account' || (!section && step === 1)) && (
         <>
           <label>
             {t('name')}
@@ -92,7 +94,7 @@ export function ProfileForm({
           {select('experience', experience)}
         </>
       )}
-      {(step === 2 || onSave) && (
+      {(section === 'plan' || (!section && step === 2)) && (
         <>
           {select('goal', goals)}
           <fieldset>
@@ -121,7 +123,7 @@ export function ProfileForm({
           </fieldset>
         </>
       )}
-      {(step === 3 || onSave) && (
+      {(section === 'plan' || (!section && step === 3)) && (
         <>
           <fieldset>
             <legend>{t('daily')}</legend>
@@ -138,17 +140,19 @@ export function ProfileForm({
               ))}
             </div>
           </fieldset>
-          <label>
-            {t('language')}
-            <select
-              value={p.locale}
-              onChange={(e) => set({ ...p, locale: e.target.value === 'nl' ? 'nl' : 'en' })}
-            >
-              <option value="en">English</option>
-              <option value="nl">Nederlands</option>
-            </select>
-          </label>
         </>
+      )}
+      {(section === 'account' || (!section && step === 3)) && (
+        <label>
+          {t('language')}
+          <select
+            value={p.locale}
+            onChange={(e) => set({ ...p, locale: e.target.value === 'nl' ? 'nl' : 'en' })}
+          >
+            <option value="en">English</option>
+            <option value="nl">Nederlands</option>
+          </select>
+        </label>
       )}
       {message && (
         <p role="status" className={message === 'saved' ? '' : 'error'}>

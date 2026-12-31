@@ -2,7 +2,11 @@ import { redirect } from 'next/navigation'
 import { account } from '@/lib/server'
 import { Dashboard } from '@/components/dashboard'
 import { profileSchema } from '@/lib/schema'
-export const metadata = { title: 'Dashboard', robots: { index: false } }
+import { getTranslations } from 'next-intl/server'
+export async function generateMetadata() {
+  const t = await getTranslations()
+  return { title: t('learning'), robots: { index: false } }
+}
 export default async function Page({ params }: PageProps<'/[locale]/dashboard'>) {
   const { locale } = await params
   const { client, u, profile } = await account(locale)
