@@ -1,3 +1,6 @@
+html:has(.glassPage) {
+  scrollbar-gutter: stable;
+}
 .glassPage {
   --tint: #2525300c;
   --edge: #27273a16;
