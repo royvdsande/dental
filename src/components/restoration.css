@@ -1,0 +1,327 @@
+html:has(.restoration) {
+  scrollbar-gutter: auto;
+  overflow: hidden;
+}
+.glassPage:has(.restoration) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 0;
+  background: var(--pale);
+}
+.glassPage:has(.restoration) .studyHeader {
+  width: 100%;
+  margin: 0;
+  padding: 12px clamp(16px, 3vw, 54px);
+  flex: none;
+}
+.glassPage:has(.restoration) .workspace {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+}
+.glassPage:has(.restoration) .workspaceFoot {
+  display: none;
+}
+.restoration {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  --side: clamp(314px, 26vw, 386px);
+  background: radial-gradient(ellipse at 42% 39%, #fdfefe, #e0e6f0 69%, #d1dcea);
+}
+.dark .restoration {
+  background: radial-gradient(ellipse at 42% 39%, #424555, #171a26);
+}
+.restoration .labNav {
+  border-block: 1px solid var(--edge);
+  background: color-mix(in srgb, var(--sheet) 55%, transparent);
+  padding: 7px clamp(12px, 2.4vw, 48px);
+  gap: 14px;
+  flex-wrap: nowrap;
+  justify-content: start;
+  flex: none;
+}
+.restoration .labNav strong {
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  margin-right: auto;
+}
+.restoration .labNav button {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  font-size: 13px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.simViews,
+.simHistory,
+.simTool,
+.simHint,
+.simHint label,
+.simLegend,
+.simLegend span,
+.simStats,
+.simGuide > label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.simViews,
+.simHistory {
+  border-right: 1px solid var(--edge);
+  gap: 2px;
+  padding-right: 12px;
+}
+.restoration .labNav button:hover,
+.panelSwitch[aria-expanded='true'] {
+  background: var(--edge);
+}
+.simLayout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.simLayout > div:first-child {
+  min-width: 0;
+  position: relative;
+  flex: 1;
+}
+.simStage {
+  position: absolute;
+  inset: 0;
+}
+.simStage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.simStage p {
+  position: absolute;
+  inset: 30% 10%;
+  text-align: center;
+}
+.simTool,
+.simHint {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+.simTool {
+  bottom: 24px;
+  padding: 5px;
+  border-radius: 32px;
+  background: var(--pane);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 3px 14px #15273b12,
+    0 0 0 1px var(--edge);
+  gap: 3px;
+}
+.simTool button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  white-space: nowrap;
+  height: 39px;
+  border-radius: 26px;
+  padding: 0 16px;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 510;
+}
+.simTool button i {
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  border-radius: 26px;
+}
+.simTool button[aria-pressed='true'] {
+  color: var(--sheet);
+}
+.simTool button:not([aria-pressed='true']):hover {
+  background: var(--edge);
+}
+.simHint {
+  bottom: 86px;
+  width: 100%;
+  padding: 0 12px;
+  font-size: 12px;
+  justify-content: center;
+  gap: 12px;
+  color: var(--sub);
+  flex-wrap: wrap;
+}
+.simHint input {
+  width: 96px;
+}
+.simGuide {
+  flex: none;
+  width: var(--side);
+  margin-right: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 24px;
+  background: color-mix(in srgb, var(--pale) 91%, transparent);
+  border-left: 1px solid var(--edge);
+  transition: margin-right 0.32s cubic-bezier(0.2, 0.8, 0.25, 1);
+  font-size: 13px;
+}
+.restoration[data-details='false'] .simGuide {
+  margin-right: calc(-1 * var(--side));
+}
+.simGuide small,
+.simStats,
+.simLegend {
+  font-size: 12px;
+  color: var(--sub);
+}
+.simGuide h1 {
+  font-size: 24px;
+  margin: 6px 0 12px;
+  letter-spacing: -0.04em;
+}
+.simStats {
+  gap: 10px;
+  justify-content: space-between;
+  margin: 16px 0;
+  padding: 14px 0;
+  border-block: 1px solid var(--edge);
+  align-items: end;
+}
+.simStats strong {
+  display: block;
+  color: var(--ink);
+  font-size: 20px;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.slice {
+  background: #dde5ef;
+  width: 100%;
+  border-radius: 10px;
+  margin: 12px 0 6px;
+}
+.simGuide > input {
+  width: 100%;
+  accent-color: var(--ink);
+}
+.sectionCaption {
+  font-size: 12px;
+  margin: 4px 0 16px;
+}
+.simGuide .labButtons {
+  margin: 12px 0 16px;
+}
+.simGuide .button {
+  width: 100%;
+}
+.simGuide > label {
+  border-top: 1px solid var(--edge);
+  padding-top: 16px;
+  margin-top: 16px;
+  cursor: pointer;
+}
+.simLegend {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.simLegend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.simLesson {
+  border-top: 1px solid var(--edge);
+  padding: 16px 0;
+  margin-top: 16px;
+}
+.simLesson summary {
+  cursor: pointer;
+  font-weight: 560;
+}
+.simLesson p {
+  margin: 12px 0;
+}
+.simLesson a {
+  text-decoration: underline;
+}
+@media (min-width: 861px) and (max-width: 1070px) {
+  .simTool button {
+    padding: 0 11px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 860px) {
+  .simGuide {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 3;
+    max-width: 100%;
+    backdrop-filter: blur(20px);
+  }
+  .restoration .labNav strong {
+    display: none;
+  }
+  .simViews {
+    margin-left: auto;
+  }
+  .restoration .labNav {
+    gap: 6px;
+  }
+  .simViews,
+  .simHistory {
+    padding-right: 6px;
+  }
+}
+@media (max-width: 610px) {
+  .glassPage:has(.restoration) .studyHeader {
+    padding: 9px 14px;
+    gap: 10px;
+  }
+  .simTool {
+    bottom: max(15px, env(safe-area-inset-bottom));
+    width: min(96%, 404px);
+  }
+  .simTool button {
+    flex: 1;
+    height: 52px;
+    padding: 0 4px;
+    gap: 3px;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 11px;
+  }
+  .simHint {
+    bottom: 86px;
+    gap: 5px;
+    text-align: center;
+  }
+  .simHint label + span,
+  .panelSwitch span {
+    display: none;
+  }
+  .restoration .labNav button {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .simGuide {
+    width: 100%;
+    padding: 20px;
+  }
+  .restoration[data-details='false'] .simGuide {
+    margin-right: -100%;
+  }
+}

@@ -1,0 +1,50 @@
+import { test, expect } from '@playwright/test'
+test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] }, reducedMotion: 'reduce' })
+test('3D preparation changes the cross section, filling and undo restore it', async ({ page }) => {
+  test.setTimeout(90000)
+  await page.goto('/nl/preview')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await button('3D-restauratie').click()
+  const canvas = page.locator('canvas')
+  await expect(canvas).toBeVisible()
+  await expect(canvas).toHaveCSS('cursor', 'grab')
+  const cut = page.locator('.slice polygon').first()
+  const original = await cut.getAttribute('points')
+  await button('Prepareren').click()
+  await expect(canvas).toHaveCSS('cursor', 'crosshair')
+  const box = (await canvas.boundingBox())!
+  for (let i = 0; i < 3; i++)
+    await page.mouse.click(box.x + box.width * 0.49, box.y + box.height * 0.5)
+  await expect(cut).not.toHaveAttribute('points', original!)
+  const prepared = await cut.getAttribute('points')
+  await button('Vullen').click()
+  await page.mouse.click(box.x + box.width * 0.49, box.y + box.height * 0.5)
+  await expect(cut).not.toHaveAttribute('points', prepared!)
+  await button('Ongedaan maken').click()
+  await expect(cut).toHaveAttribute('points', prepared!)
+  await button('Opnieuw').click()
+  await expect(cut).toHaveAttribute('points', original!)
+  await expect(button('Ongedaan maken')).toBeDisabled()
+})
+test('direct link uses the viewport below navigation, including on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/nl/preview#restoration')
+  const panel = page.getByRole('button', { name: 'Details', exact: true })
+  await expect(panel).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('canvas')).toHaveCSS('cursor', 'grab')
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 1280, height: 780 },
+  ]) {
+    await page.setViewportSize(size)
+    const canvas = await page.locator('canvas').boundingBox()
+    expect(canvas!.width).toBe(size.width)
+    expect(canvas!.height + canvas!.y).toBeCloseTo(size.height, 0)
+    await panel.click()
+    await expect(panel).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.getByRole('heading', { name: 'Live doorsnede' })).toBeVisible()
+    await panel.click()
+  }
+  await page.getByRole('navigation').getByRole('button', { name: 'Leren' }).click()
+  await expect(page.locator('canvas')).toHaveCount(0)
+})

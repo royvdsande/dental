@@ -49,12 +49,19 @@ export function Dashboard({
   const [view, selectView] = useState('overview'),
     [sample, setSample] = useState(false),
     [loggedMinutes, setLoggedMinutes] = useState<number>()
+  const [exercise, setExercise] = useState('')
   const [now, tick] = useState<Date>()
   useEffect(() => {
+    const sync = () => {
+      setExercise(location.hash.slice(1))
+      show('learning')
+    }
+    window.addEventListener('hashchange', sync)
     const refresh = () => tick(new Date())
     const timer = setInterval(refresh, 60000)
     const init = requestAnimationFrame(() => {
       refresh()
+      setExercise(location.hash.slice(1))
       if (guest) {
         let d: Data = { profile: initial(lang, t('guest')), sessions: [] }
         try {
@@ -66,6 +73,7 @@ export function Dashboard({
       }
     })
     return () => {
+      window.removeEventListener('hashchange', sync)
       clearInterval(timer)
       cancelAnimationFrame(init)
     }
@@ -78,6 +86,8 @@ export function Dashboard({
     )
   const { profile: p, sessions } = state
   function navigate(key: string) {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+    setExercise('')
     show(key)
     say('')
   }
@@ -157,7 +167,7 @@ export function Dashboard({
           </button>
         </div>
       </header>
-      <main className="workspace">
+      <main key={tab} className="workspace">
         {tab !== 'learning' && (
           <div className="learnHeading">
             <h1>{t(tab)}</h1>
@@ -228,11 +238,16 @@ export function Dashboard({
           </Card>
         ) : tab === 'learning' ? (
           <Learning
+            exercise={exercise}
             now={now}
             profile={p}
             today={today}
             edit={() => navigate('plan')}
             log={dialog}
+            record={(n, subject = 'anatomy') => {
+              dialog(subject)
+              setLoggedMinutes(n)
+            }}
             focus={(k) => dialog('focus:' + k)}
           />
         ) : (

@@ -1274,3 +1274,72 @@ html[lang='nl'] .intro h1 {
     font-size: 16px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .workspace,
+  .authForm,
+  .lab,
+  .restoration,
+  .lessonCover,
+  .answerNote,
+  .simHint,
+  .probeForm {
+    animation: contentIn 0.28s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  }
+  .subjectChoices button svg,
+  .caption svg,
+  .sectionHeading svg,
+  .introButtons .btn,
+  .primary,
+  .tile {
+    transition:
+      transform 0.23s cubic-bezier(0.2, 0.8, 0.25, 1),
+      box-shadow 0.22s,
+      background 0.18s;
+  }
+  .subjectChoices button:hover svg,
+  .sectionHeading button:hover svg {
+    transform: translateX(3px);
+  }
+  .tile:hover .caption svg {
+    transform: translate(2px, -2px);
+  }
+  .introButtons .btn:active,
+  .primary:active,
+  .tile:active {
+    transform: scale(0.975);
+  }
+  .goalSummary circle + circle {
+    transition: stroke-dasharray 0.5s ease-out;
+  }
+  .plot button i {
+    transform-origin: bottom;
+    animation: barIn 0.4s cubic-bezier(0.22, 0.85, 0.25, 1);
+  }
+  .plot polyline {
+    animation: lineIn 0.42s ease-out;
+  }
+}
+@keyframes contentIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes barIn {
+  from {
+    transform: scaleY(0.04);
+    opacity: 0.2;
+  }
+}
+@keyframes lineIn {
+  from {
+    clip-path: inset(-4px 100% -4px 0);
+  }
+  to {
+    clip-path: inset(-4px);
+  }
+}

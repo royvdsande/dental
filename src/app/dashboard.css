@@ -965,3 +965,8 @@ html:has(.glassPage) {
     font-size: 12px;
   }
 }
+@media (min-width: 941px) {
+  .practiceChoices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

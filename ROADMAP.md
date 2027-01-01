@@ -13,9 +13,11 @@
 
 ## Learning and simulators
 
+- [x] Add bilingual tooth atlas, FDI, tooth surface and periodontal exercises
+- [x] Build interactive 3D preparation and restoration prototype with cross-section and undo
 - [ ] Add reviewed bilingual material with references, editorial permissions and revision history
 - [ ] Build courses, quizzes, flashcards, spaced reviews and activity-based XP
-- [ ] Source licensed anatomical data, validate geometry and implement the first 3D viewer
+- [ ] Source licensed anatomical data, validate geometry and integrate it into the viewer
 - [ ] Build procedure simulations, clinical cases and assessments with dental professionals
 
 The marketing illustrations and example metrics have no clinical or assessment role.

@@ -129,5 +129,9 @@ test('mobile study timer saves the chosen subject and hides sample data', async 
   await page.getByRole('button', { name: 'Voortgang', exact: true }).click()
   await expect(page.getByRole('checkbox')).not.toBeChecked()
   await expect(page.locator('.session')).toContainText('Orale biologie')
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
+  ).toBe(true)
 })

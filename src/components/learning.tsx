@@ -1,5 +1,8 @@
 'use client'
 import { useEffect, useState } from 'react'
+import dynamic from 'next/dynamic'
+import { Perio } from './perio'
+import { DentalLab } from './dental-lab'
 import { useTranslations } from 'next-intl'
 import { Button, Card } from '@heroui/react'
 import { motion, useReducedMotion } from 'motion/react'
@@ -7,24 +10,42 @@ import Image from 'next/image'
 import { Check, Play, Timer, ChevronRight, Pause, Plus, Clock3 } from 'lucide-react'
 import { subjects, type Profile } from '@/lib/schema'
 
+const Restoration = dynamic(() => import('./restoration'), {
+  ssr: false,
+  loading: () => <div role="status">3D…</div>,
+})
 export function Learning({
+  exercise,
   profile,
   today,
   now,
   edit,
   log,
   focus,
+  record,
 }: {
+  exercise: string
   profile: Profile
   today: number
   now: Date
   edit: () => void
   log: (subject: string) => void
   focus: (key: string) => void
+  record: (minutes: number, subject?: string) => void
 }) {
   const t = useTranslations(),
     reduce = useReducedMotion()
   const [chosen, select] = useState(profile.interests[0])
+  function launch(key: string) {
+    location.hash = key
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+  const close = () => launch('')
+  if (exercise === 'restoration')
+    return <Restoration close={close} record={(n) => record(n, 'restorative')} />
+  if (exercise === 'perio') return <Perio close={close} />
+  const lab = ['atlas', 'fdi', 'surfaces'].indexOf(exercise)
+  if (lab >= 0) return <DentalLab key={lab} initialMode={lab} close={close} record={record} />
   const left = Math.max(0, profile.minutes - today)
   const artwork =
     chosen === 'anatomy' || chosen === 'endo' || chosen === 'biology' ? 'molar' : 'instruments'
@@ -67,10 +88,29 @@ export function Learning({
           >
             {t(chosen)}
           </motion.h2>
-          <Button onPress={() => focus(chosen)}>
-            <Play size={14} fill="currentColor" />
-            {t('startStudy')}
-          </Button>
+          <div className="labButtons" style={{ marginTop: 'auto' }}>
+            <Button
+              onPress={() =>
+                chosen === 'restorative'
+                  ? launch('restoration')
+                  : chosen === 'perio'
+                    ? launch('perio')
+                    : launch('atlas')
+              }
+            >
+              {t(
+                chosen === 'restorative'
+                  ? 'restorationLab'
+                  : chosen === 'perio'
+                    ? 'perioLab'
+                    : 'dentalLab',
+              )}
+            </Button>
+            <Button variant="secondary" onPress={() => focus(chosen)}>
+              <Play size={14} fill="currentColor" />
+              {t('startStudy')}
+            </Button>
+          </div>
         </div>
         <div aria-hidden className="coverArt">
           <motion.div
@@ -91,6 +131,31 @@ export function Learning({
           </motion.div>
         </div>
       </Card>
+      <div className="sectionHeading">
+        <h2>{t('practiceLab')}</h2>
+      </div>
+      <div className="subjectChoices practiceChoices">
+        <button onClick={() => launch('restoration')}>
+          <i className="orb color2" />
+          {t('restorationLab')}
+          <ChevronRight size={16} />
+        </button>
+        <button onClick={() => launch('fdi')}>
+          <i className="orb color0" />
+          {t('numberLab')}
+          <ChevronRight size={16} />
+        </button>
+        <button onClick={() => launch('surfaces')}>
+          <i className="orb color1" />
+          {t('surfaceLab')}
+          <ChevronRight size={16} />
+        </button>
+        <button onClick={() => launch('perio')}>
+          <i className="orb color4" />
+          {t('perioLab')}
+          <ChevronRight size={16} />
+        </button>
+      </div>
       <div className="sectionHeading">
         <h2>{t('bySubject')}</h2>
         <button onClick={edit}>

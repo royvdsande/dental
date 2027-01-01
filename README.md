@@ -1,6 +1,12 @@
 # DentalBoost
 
-English and Dutch study space for dental students. The Next.js App Router application uses TypeScript, HeroUI, Tailwind, Motion, next-intl, Supabase Auth, Postgres and private Supabase Storage. Clinical lessons, simulators and scoring are outside this release.
+English and Dutch study space for dental students. The Next.js App Router application uses TypeScript, HeroUI, Tailwind, Motion, next-intl, Supabase Auth, Postgres and private Supabase Storage. The practice area includes a tooth atlas, exercises and an interactive Three.js restoration model.
+
+## Practice
+
+Open /en/preview#restoration or /nl/preview#restoration in a WebGL 2 browser. Rotate the model, select a tool and drag on the chewing surface to prepare, fill or finish. Open Details for the cross-section and feedback. The synthetic molar uses a height field and cannot reproduce undercuts. Measurements and feedback are illustrative and have not been clinically validated. Model edits and quiz answers are temporary. Study time can be logged separately.
+
+Use #atlas, #fdi, #surfaces and #perio for the dentition map, tooth identification, surface markings and periodontal measurements. The same links work on the signed-in dashboard.
 
 ## Local development
 

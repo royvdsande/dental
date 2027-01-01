@@ -124,7 +124,15 @@ export function Landing({ signed }: { signed: boolean }) {
     lang = useLocale()
   const [detail, open] = useState(-1)
   const preview = (
-    <Link href={'/' + lang + (signed ? '/dashboard' : '/preview')} className="inlineLink">
+    <Link
+      href={
+        '/' +
+        lang +
+        (signed ? '/dashboard' : '/preview') +
+        (detail === 5 ? '#restoration' : detail === 0 ? '#atlas' : '')
+      }
+      className="inlineLink"
+    >
       {t(signed ? 'dashboard' : 'demo')} <ArrowUpRight size={17} />
     </Link>
   )
@@ -245,7 +253,7 @@ export function Landing({ signed }: { signed: boolean }) {
                   <p>{t(descriptions[detail] ?? 'privacyText')}</p>
                 </Modal.Body>
                 <Modal.Footer>
-                  {[1, 2, 4].includes(detail) ? (
+                  {[0, 1, 2, 4, 5].includes(detail) ? (
                     preview
                   ) : (
                     <Button onPress={() => open(-1)}>{t('close')}</Button>

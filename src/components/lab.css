@@ -1,0 +1,255 @@
+.labNav,
+.labNav label,
+.surfaceControls,
+.labButtons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.labNav {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 18px;
+}
+.labNav label {
+  cursor: pointer;
+  gap: 7px;
+}
+.labGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  padding: 26px 0;
+}
+.labBoard {
+  --map-bg: #e9edf4;
+  background: var(--map-bg);
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  padding: 10px 0;
+}
+.dark .labBoard {
+  --map-bg: #242731;
+}
+.archMap {
+  width: min(100%, 390px);
+  position: relative;
+  font-size: 12px;
+  color: var(--sub);
+}
+.archMap > svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+.archMap button {
+  width: 11.5%;
+  aspect-ratio: 1;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #ab9e8d;
+  border-radius: 40%;
+  opacity: 1;
+}
+.archMap button span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: clamp(10px, 1vw, 12px);
+  color: var(--sub);
+  pointer-events: none;
+}
+.archMap button svg {
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 2px #17294b22);
+  transition: transform 0.16s;
+  pointer-events: none;
+}
+.archMap .enamel {
+  fill: url(#ivory);
+  stroke: #bdb29e;
+  stroke-width: 0.7;
+}
+.archMap button:not(:disabled):hover svg {
+  transform: scale(1.09);
+}
+.archMap button:not(:disabled):hover .enamel {
+  stroke: #1973ca;
+  stroke-width: 2;
+}
+.archMap button[aria-pressed='true'] .enamel {
+  fill: #2178e6;
+  stroke: #075ac1;
+}
+.archMap button[data-result='yes'] .enamel {
+  fill: #09875a;
+  stroke: #006a47;
+}
+.archMap button[data-result='no'] .enamel {
+  fill: #db5057;
+  stroke: #aa2229;
+}
+.archMap button[aria-pressed='true'],
+.archMap button[data-result='yes'] {
+  color: white;
+}
+.labGuide {
+  padding: 18px 0;
+  align-self: center;
+  max-width: 480px;
+}
+.labGuide small {
+  color: var(--sub);
+  font-size: 14px;
+}
+.labGuide h1 {
+  font-size: clamp(25px, 3vw, 36px);
+  margin: 8px 0 16px;
+  text-wrap: balance;
+}
+.labGuide h3 {
+  margin: 20px 0 8px;
+}
+.labGuide p {
+  margin: 6px 0 12px;
+  line-height: 1.55;
+}
+.surfaceControls {
+  margin: 20px 0;
+  flex-wrap: nowrap;
+  gap: 20px;
+}
+.surfaceMap {
+  display: grid;
+  grid-template-columns: repeat(3, 40px);
+  gap: 3px;
+  flex: none;
+}
+.surfaceMap button {
+  border-radius: 10px;
+  height: 40px;
+  background: var(--sheet);
+  box-shadow: 0 1px 3px #0001;
+  opacity: 1;
+}
+.surfaceMap button:first-child,
+.surfaceMap button:last-child {
+  grid-column: 2;
+}
+.surfaceMap button:nth-child(2) {
+  grid-column: 1;
+}
+.surfaceMap button:hover {
+  background: var(--edge);
+}
+.surfaceMap button[aria-pressed='true'] {
+  background: #1766c9;
+  color: white;
+}
+.labButtons {
+  margin-top: 22px;
+}
+.labGuide details {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 24px;
+}
+.labGuide summary {
+  cursor: pointer;
+}
+.labGuide a {
+  text-decoration: underline;
+}
+.answerNote {
+  margin: 18px 0;
+  border-left: 2px solid var(--plot);
+  padding-left: 12px;
+}
+@media (max-width: 760px) {
+  .labGrid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 14px 0;
+  }
+  .labGuide {
+    max-width: none;
+    display: contents;
+  }
+  .labBoard {
+    grid-row: 4;
+  }
+  .labNav .segments {
+    order: 3;
+    width: 100%;
+  }
+  .labGuide h1,
+  .labGuide h3,
+  .labGuide p {
+    margin: 3px 0;
+  }
+  .archMap {
+    max-width: 285px;
+  }
+  .labGuide details,
+  .labButtons,
+  .surfaceControls {
+    margin-top: 10px;
+  }
+  .labBoard {
+    padding: 4px 0;
+  }
+  .labNav {
+    padding-bottom: 12px;
+  }
+  .labGuide .surfaceControls {
+    margin-bottom: 5px;
+  }
+}
+@media (max-width: 560px) {
+  .lessonText .labButtons {
+    display: grid;
+    gap: 6px;
+  }
+  .lessonText .labButtons .button {
+    margin: 0;
+  }
+  .lessonText .labButtons .button:first-child {
+    margin-top: 8px;
+  }
+}
+.probeDiagram {
+  width: min(100%, 440px);
+  height: auto;
+}
+.probeForm,
+.probeRange {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+.probeForm label {
+  display: grid;
+  grid-template-columns: 1fr 76px 34px;
+  gap: 10px;
+  align-items: center;
+}
+.probeForm input {
+  width: 100%;
+  background: var(--sheet);
+}
+.probeRange input {
+  width: 100%;
+  accent-color: var(--ink);
+}
+.labGuide .probeSource {
+  font-size: 12px;
+  margin-top: 24px;
+}
+@media (max-width: 760px) {
+  .probeDiagram {
+    max-width: 320px;
+  }
+}
